@@ -9,7 +9,7 @@ hl.config({
 	group = {
 		auto_group = true,
 		groupbar = {
-			enabled = true,
+			enabled = false,
 		},
 	},
 

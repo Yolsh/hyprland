@@ -31,18 +31,20 @@
               [
                 pkgs.hyprland
                 pkgs.hyprland-guiutils
-                runtimePkgs
               ]
               ++ (
                 if runtimePkgs == null
                 then []
                 else runtimePkgs
               );
+
             nativeBuildInputs = [pkgs.makeWrapper];
+
             postBuild = ''
               		  wrapProgram $out/bin/start-hyprland --prefix PATH : ${pkgs.lib.makeBinPath [pkgs.hyprland]} \
               		  --add-flags "-- --config ${hyprConf}"
             '';
+
             meta.mainProgram = "start-hyprland";
             passthru.version = pkgs.hyprland.version;
           });

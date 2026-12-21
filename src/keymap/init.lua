@@ -1,4 +1,4 @@
-local leader = "ALT"
+local leader = "SUPER"
 
 require("keymap.general").setup({
 	leader = leader,
