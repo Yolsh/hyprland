@@ -44,6 +44,7 @@
               		  --add-flags "-- --config ${hyprConf}"
             '';
             meta.mainProgram = "start-hyprland";
+            passthru.version = pkgs.hyprland.version;
           });
       in {
         default = pkgs.lib.makeOverridable hyprland {
