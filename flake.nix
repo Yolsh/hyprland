@@ -10,13 +10,9 @@
   in {
     packages = forAllSystems (
       pkgs: let
-        defPkgs = [
-          pkgs.hyprland-guiutils
-        ];
-
         hyprland = {
           pkgs,
-          runtimePkgs,
+          runtimePkgs ? null,
           dynLua ? null,
         }:
           pkgs.symlinkJoin (let
@@ -31,10 +27,17 @@
             '';
           in {
             name = "hyprland";
-            paths = [
-              pkgs.hyprland
-              runtimePkgs
-            ];
+            paths =
+              [
+                pkgs.hyprland
+                pkgs.hyprland-guiutils
+                runtimePkgs
+              ]
+              ++ (
+                if runtimePkgs == null
+                then []
+                else runtimePkgs
+              );
             nativeBuildInputs = [pkgs.makeWrapper];
             postBuild = ''
               		  wrapProgram $out/bin/start-hyprland --prefix PATH : ${pkgs.lib.makeBinPath [pkgs.hyprland]} \
@@ -43,11 +46,8 @@
             meta.mainProgram = "start-hyprland";
           });
       in {
-        lib.defaultRuntimePkgs = defPkgs;
-
         default = pkgs.lib.makeOverridable hyprland {
           inherit pkgs;
-          runtimePkgs = defPkgs;
         };
       }
     );
