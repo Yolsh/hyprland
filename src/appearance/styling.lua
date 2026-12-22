@@ -12,13 +12,6 @@ hl.config({
 		dim_strength = 0.2,
 		rounding = 15,
 		-- screen_shader = -- set to a vcr shader later
-		blur = { -- make this work later
-			enabled = true,
-			size = 8,
-			passes = 10,
-			ignore_opacity = true,
-			variant = "ripple",
-		},
 	},
 
 	group = {
@@ -28,3 +21,5 @@ hl.config({
 		},
 	},
 })
+
+hl.env("XCURSOR_SIZE", "20")
